@@ -273,10 +273,12 @@
     margin: auto;
     border-radius: var(--es-radius-large);
     box-shadow: var(--es-shadow-lg);
-    overscroll-behavior: contain;
+    overflow: hidden;
 }
 
 .publication-dialog[open] {
+    display: flex;
+    flex-direction: column;
     animation: fadeIn 160ms ease-out;
 }
 
@@ -284,32 +286,31 @@
     background: rgb(29 42 36 / 58%);
 }
 
-.publication-dialog-header {
-    position: sticky;
-    top: 0;
+.publication-dialog-actions {
+    display: flex;
+    flex: none;
+    justify-content: flex-end;
     background: var(--es-surface-green);
     border-bottom: 1px solid var(--es-border);
-    padding: clamp(0.85rem, 3vw, 1.5rem);
-    display: flex;
-    align-items: flex-start;
-    flex-direction: row;
-    gap: 0.75rem;
-    justify-content: space-between;
+    padding: 0.65rem clamp(1rem, 4vw, 1.5rem);
 }
 
-.publication-dialog-header h2 {
+.publication-dialog-body {
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: clamp(1rem, 4vw, 1.5rem);
+}
+
+.publication-dialog-body h2 {
     font-size: clamp(1.125rem, 3vw, 1.55rem) !important;
     overflow-wrap: anywhere;
-}
-
-.publication-dialog-header button {
-    flex: none;
 }
 
 .publication-fields {
     display: grid;
     gap: 0.85rem;
-    padding: clamp(1rem, 4vw, 1.5rem);
+    margin-top: 1rem;
     overflow-wrap: anywhere;
 }
 
@@ -334,11 +335,20 @@
     border-radius: var(--es-radius);
 }
 
+.es-database-resource .sb-component-image-block {
+    background: var(--es-resource-tint, var(--es-surface-green));
+}
+
+.es-database-resources .grid > :nth-child(2) .es-database-resource {
+    --es-resource-tint: var(--es-surface-orange);
+}
+
 .es-database-resource img {
     width: 100%;
     height: auto;
     aspect-ratio: 7 / 4;
     object-fit: cover;
+    mix-blend-mode: multiply;
 }
 
 @media (max-width: 767px) {
@@ -377,14 +387,5 @@
 
     .filter-option {
         min-height: 44px;
-    }
-
-    .publication-dialog-header {
-        position: static;
-        flex-direction: column-reverse;
-    }
-
-    .publication-dialog-header button {
-        align-self: flex-end;
     }
 }

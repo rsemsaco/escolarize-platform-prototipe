@@ -39,17 +39,17 @@ export default function PublicationDialog({ item, onClose }: { item: Record<stri
                 if (event.target === event.currentTarget) event.currentTarget.close();
             }}
         >
-            <div className="publication-dialog-panel">
-                <header className="publication-dialog-header">
-                    <h2 id={titleId} ref={titleRef} tabIndex={-1}>{item['Título do Documento']}</h2>
-                    <button
-                        type="button"
-                        className="search-toolbar-button"
-                        onClick={() => dialogRef.current?.close()}
-                    >
-                        Fechar
-                    </button>
-                </header>
+            <div className="publication-dialog-actions">
+                <button
+                    type="button"
+                    className="search-toolbar-button"
+                    onClick={() => dialogRef.current?.close()}
+                >
+                    Fechar
+                </button>
+            </div>
+            <div className="publication-dialog-body">
+                <h2 id={titleId} ref={titleRef} tabIndex={-1}>{item['Título do Documento']}</h2>
                 <dl className="publication-fields">
                     {fields.map(([label, key]) => (
                         <div key={key}>

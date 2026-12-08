@@ -55,7 +55,7 @@ function renderSections(sections: any[], fieldName: string, enableAnnotations: b
                     <Component
                         key={index}
                         {...section}
-                        headingTag={index === 0 && section.title?.text ? 'h1' : 'h2'}
+                        headingTag={fieldName === 'topSections' && index === 0 && section.title?.text ? 'h1' : 'h2'}
                         enableAnnotations={enableAnnotations}
                         {...(enableAnnotations && { 'data-sb-field-path': `${fieldName}.${index}` })}
                     />

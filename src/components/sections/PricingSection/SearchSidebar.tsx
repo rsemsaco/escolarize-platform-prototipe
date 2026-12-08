@@ -39,99 +39,99 @@ export default function SearchSidebar({
         {expanded ? 'Ocultar filtros' : 'Mostrar filtros'}
       </button>
       <div id={filterId} className="filter-panel" data-expanded={expanded}>
-      <fieldset className="sidebar-section">
-        <legend className="sidebar-subtitle">Data de Publicação</legend>
-        <div className="filter-group">
-          <label className="filter-option">
-            <input
-              type="radio"
-              name="year"
-              value=""
-              checked={selectedFilters.year === ''}
-              onChange={(e) => onFilterChange('year', e.target.value)}
-            />
-            <span>Todos os anos</span>
-          </label>
-          {years.map((year) => (
-            <label key={year} className="filter-option">
+        <fieldset className="sidebar-section">
+          <legend className="sidebar-subtitle">Data de Publicação</legend>
+          <div className="filter-group">
+            <label className="filter-option">
               <input
                 type="radio"
                 name="year"
-                value={year}
-                checked={selectedFilters.year === year}
+                value=""
+                checked={selectedFilters.year === ''}
                 onChange={(e) => onFilterChange('year', e.target.value)}
               />
-              <span>{year}</span>
+              <span>Todos os anos</span>
             </label>
-          ))}
-        </div>
-      </fieldset>
+            {years.map((year) => (
+              <label key={year} className="filter-option">
+                <input
+                  type="radio"
+                  name="year"
+                  value={year}
+                  checked={selectedFilters.year === year}
+                  onChange={(e) => onFilterChange('year', e.target.value)}
+                />
+                <span>{year}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
 
-      <fieldset className="sidebar-section">
-        <legend className="sidebar-subtitle">Revista</legend>
-        <div className="filter-group">
-          <label className="filter-option">
-            <input
-              type="checkbox"
-              value=""
-              checked={selectedFilters.magazine === ''}
-              onChange={(e) => onFilterChange('magazine', '')}
-            />
-            <span>Todas</span>
-          </label>
-          {magazines.map((mag) => (
-            <label key={mag} className="filter-option">
+        <fieldset className="sidebar-section">
+          <legend className="sidebar-subtitle">Revista</legend>
+          <div className="filter-group">
+            <label className="filter-option">
               <input
                 type="checkbox"
-                value={mag}
-                checked={selectedFilters.magazine === mag}
-                onChange={() => onFilterChange('magazine', selectedFilters.magazine === mag ? '' : mag)}
+                value=""
+                checked={selectedFilters.magazine === ''}
+                onChange={(e) => onFilterChange('magazine', '')}
               />
-              <span>{mag}</span>
+              <span>Todas</span>
             </label>
-          ))}
-        </div>
-      </fieldset>
+            {magazines.map((mag) => (
+              <label key={mag} className="filter-option">
+                <input
+                  type="checkbox"
+                  value={mag}
+                  checked={selectedFilters.magazine === mag}
+                  onChange={() => onFilterChange('magazine', selectedFilters.magazine === mag ? '' : mag)}
+                />
+                <span>{mag}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
 
-      <fieldset className="sidebar-section">
-        <legend className="sidebar-subtitle">Marcador</legend>
-        <div className="filter-group">
-          <label className="filter-option">
-            <input
-              type="checkbox"
-              value=""
-              checked={selectedFilters.tag === ''}
-              onChange={(e) => onFilterChange('tag', '')}
-            />
-            <span>Todos</span>
-          </label>
-          {tags.map((tag) => (
-            <label key={tag} className="filter-option">
+        <fieldset className="sidebar-section">
+          <legend className="sidebar-subtitle">Marcador</legend>
+          <div className="filter-group">
+            <label className="filter-option">
               <input
                 type="checkbox"
-                value={tag}
-                checked={selectedFilters.tag === tag}
-                onChange={() => onFilterChange('tag', selectedFilters.tag === tag ? '' : tag)}
+                value=""
+                checked={selectedFilters.tag === ''}
+                onChange={(e) => onFilterChange('tag', '')}
               />
-              <span>{tag}</span>
+              <span>Todos</span>
             </label>
-          ))}
-        </div>
-      </fieldset>
+            {tags.map((tag) => (
+              <label key={tag} className="filter-option">
+                <input
+                  type="checkbox"
+                  value={tag}
+                  checked={selectedFilters.tag === tag}
+                  onChange={() => onFilterChange('tag', selectedFilters.tag === tag ? '' : tag)}
+                />
+                <span>{tag}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
 
-      {(selectedFilters.year || selectedFilters.magazine || selectedFilters.tag) && (
-        <button
-          type="button"
-          className="filter-clear-button"
-          onClick={() => {
-            onFilterChange('year', '');
-            onFilterChange('magazine', '');
-            onFilterChange('tag', '');
-          }}
-        >
-          Limpar filtros
-        </button>
-      )}
+        {(selectedFilters.year || selectedFilters.magazine || selectedFilters.tag) && (
+          <button
+            type="button"
+            className="filter-clear-button"
+            onClick={() => {
+              onFilterChange('year', '');
+              onFilterChange('magazine', '');
+              onFilterChange('tag', '');
+            }}
+          >
+            Limpar filtros
+          </button>
+        )}
       </div>
     </aside>
   );
