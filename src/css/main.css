@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Roboto+Slab:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Slab:wght@400;500;700&display=swap');
+@import './design-system.css';
 @import './search-sidebar.css';
 
 @tailwind base;
@@ -8,6 +9,8 @@
 @layer base {
     body {
         @apply text-base;
+        color: var(--es-foreground);
+        background: var(--es-background);
     }
     h1,
     .h1,
@@ -126,7 +129,7 @@
 
     /* Buttons */
     .sb-component-button {
-        @apply inline-flex justify-center items-center text-center border transition duration-200 ease-in hover:-translate-y-1;
+        @apply inline-flex justify-center items-center text-center border transition duration-200 ease-in hover:-translate-y-0.5;
     }
 
     /* Links */
@@ -182,7 +185,7 @@
         .sb-input,
         .sb-select,
         .sb-textarea {
-            @apply placeholder-dark/50;
+            @apply placeholder-dark/75;
         }
         .sb-component-button-primary {
             @apply bg-primary border-primary text-light;
@@ -217,7 +220,7 @@
         .sb-input,
         .sb-select,
         .sb-textarea {
-            @apply placeholder-dark/50;
+            @apply placeholder-dark/75;
         }
         .sb-component-button-primary {
             @apply bg-primary border-primary text-light;
@@ -252,7 +255,7 @@
         .sb-input,
         .sb-select,
         .sb-textarea {
-            @apply placeholder-light/50;
+            @apply placeholder-light/80;
         }
         .sb-component-button-primary {
             @apply bg-primary border-primary text-light;
@@ -343,48 +346,39 @@ html {
 }
 
 .sb-page-content {
-    animation: fadeIn 0.6s ease-in-out;
+    animation: fadeIn 160ms ease-out;
 }
 
 .sb-page-fade-out {
-    animation: fadeOut 0.4s ease-in-out forwards;
+    animation: fadeOut 120ms ease-out forwards;
 }
 
 .sb-page-fade-in {
-    animation: fadeIn 0.6s ease-in-out;
+    animation: fadeIn 160ms ease-out;
 }
 
 @keyframes fadeIn {
     from {
         opacity: 0;
-        transform: translateY(20px);
+    
     }
     to {
         opacity: 1;
-        transform: translateY(0);
     }
 }
 
 @keyframes fadeOut {
     from {
         opacity: 1;
-        transform: translateY(0);
     }
     to {
         opacity: 0;
-        transform: translateY(20px);
+    
     }
 }
 
 
 /* ===== Escolarize Professional UI & Responsive Layer ===== */
-:root {
-    --es-shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
-    --es-shadow-md: 0 12px 30px rgba(15, 23, 42, 0.10);
-    --es-shadow-lg: 0 20px 46px rgba(15, 23, 42, 0.14);
-    --es-focus-ring: 0 0 0 3px rgba(81, 81, 81, 0.22);
-}
-
 html,
 body {
     max-width: 100%;
@@ -414,7 +408,7 @@ svg {
 
 .sb-component-button:active {
     transform: translateY(0) scale(0.985);
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 2px 8px rgb(48 62 66 / 8%);
 }
 
 .sb-component-button:focus-visible,
@@ -424,12 +418,12 @@ svg {
 .search-toolbar-button:focus-visible,
 .filter-option input:focus-visible,
 .modal-close-btn:focus-visible {
-    outline: none;
-    box-shadow: var(--es-focus-ring);
+    outline: 2px solid var(--es-focus);
+    outline-offset: 3px;
 }
 
 .sb-card {
-    border-color: rgba(15, 23, 42, 0.10);
+    border-color: var(--es-border);
     box-shadow: var(--es-shadow-sm);
     transition:
         transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -457,9 +451,9 @@ svg {
 
 @media (hover: hover) and (min-width: 1024px) {
     .sb-card:hover {
-        transform: translateY(-6px);
+        transform: translateY(-2px);
         box-shadow: var(--es-shadow-lg);
-        border-color: rgba(81, 81, 81, 0.28);
+        border-color: var(--es-control-border);
     }
 
     .sb-component-button:hover {
@@ -628,7 +622,7 @@ svg {
 
     .sb-card {
         border-radius: 1rem;
-        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        box-shadow: 0 8px 24px rgb(48 62 66 / 8%);
     }
 
     .sb-featured-card {

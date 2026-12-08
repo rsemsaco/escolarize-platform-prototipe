@@ -1,0 +1,99 @@
+:root {
+    --es-primary: theme('colors.primary');
+    --es-brand-green: #6ca67a;
+    --es-surface-green: theme('colors.neutral');
+    --es-accent: #f59e59;
+    --es-surface-orange: theme('colors.neutralAlt');
+    --es-background: #fbfbf9;
+    --es-surface: theme('colors.light');
+    --es-foreground: theme('colors.dark');
+    --es-muted: #64716d;
+    --es-border: #dbe4d9;
+    --es-control-border: #78867a;
+    --es-hover: #34573a;
+    --es-focus: #426b49;
+    --es-error: #8a3825;
+    --es-radius: 1rem;
+    --es-radius-large: 1.5rem;
+    --es-shadow-sm: 0 3px 12px rgb(48 62 66 / 6%);
+    --es-shadow-md: 0 10px 28px rgb(48 62 66 / 9%);
+    --es-shadow-lg: 0 18px 40px rgb(48 62 66 / 12%);
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--es-focus);
+    outline-offset: 3px;
+}
+
+.sb-default-base-layout {
+    --es-section-spacing: clamp(3.75rem, 7vw, 6.5rem);
+}
+
+.sb-default-base-layout .bg-light-fg-dark.sb-component-section {
+    background-color: var(--es-background);
+}
+
+.sb-default-base-layout h1:not(.sr-only) {
+    font-size: clamp(2.05rem, 4.2vw, 3.65rem);
+    letter-spacing: -0.045em;
+}
+
+.sb-default-base-layout h2:not(.sr-only) {
+    letter-spacing: -0.035em;
+}
+
+.sb-default-base-layout .sb-markdown a {
+    color: var(--es-primary);
+    text-underline-offset: 0.18em;
+}
+
+.sb-default-base-layout .sb-component-badge > span {
+    display: inline-block;
+    border-radius: 999px;
+    background: var(--es-surface-green);
+    color: var(--es-primary);
+    padding: 0.35rem 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.sb-default-base-layout .sb-component-button-primary:hover {
+    background-color: var(--es-hover);
+    border-color: var(--es-hover);
+}
+
+.sb-default-base-layout .sb-component-button-secondary:hover {
+    background-color: var(--es-surface-green);
+    border-color: var(--es-primary);
+    color: var(--es-primary);
+}
+
+/* The two accent shapes stay clipped to the decorative layer. */
+.es-organic {
+    position: relative;
+    isolation: isolate;
+}
+
+.es-organic::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 100% 0%, var(--es-shape-green, var(--es-surface-green)) 0 63%, transparent 64%)
+            top right / var(--es-shape-size, 9rem) var(--es-shape-size, 9rem) no-repeat,
+        radial-gradient(ellipse at 25% 15%, var(--es-shape-orange, var(--es-surface-orange)) 0 54%, transparent 55%)
+            top right 3.5rem / 5.5rem 6rem no-repeat;
+}
+
+@media (max-width: 767px) {
+    .es-organic {
+        --es-shape-size: 4.5rem;
+    }
+
+    .es-organic::before {
+        background-size: var(--es-shape-size) var(--es-shape-size), 3rem 3.25rem;
+        background-position: top right, top right 1.5rem;
+    }
+}
