@@ -1,16 +1,17 @@
 {
     "logo": {
-        "url": "/images/logo-white.svg",
-        "altText": "Logo light",
+        "url": "/images/escolarize-symbol.webp",
+        "altText": "Escolarize",
+        "width": 340,
+        "height": 214,
         "type": "ImageBlock"
     },
-    "text": "Escolarize\n",
+    "text": "Escolarize\n\nLaboratório Interinstitucional de Estudos e Pesquisas em Psicologia Escolar (LIEPPE) · Instituto de Psicologia da Universidade de São Paulo\n",
     "primaryLinks": {
         "title": "Consultas",
         "links": [
             {
                 "label": "Banco de Dados Geral",
-                "altText": "Features page",
                 "url": "/banco_geral",
                 "icon": "arrowRight",
                 "iconPosition": "right",
@@ -41,7 +42,6 @@
         "links": [
             {
                 "label": "Pesquisadores",
-                "altText": "careers page",
                 "url": "/careers",
                 "icon": "arrowRight",
                 "iconPosition": "right",

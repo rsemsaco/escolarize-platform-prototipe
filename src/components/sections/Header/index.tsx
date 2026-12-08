@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useId } from 'react';
 import { useRouter } from 'next/router';
 import classNames from 'classnames';
 
@@ -7,7 +7,6 @@ import { mapStylesToClassNames as mapStyles } from '../../../utils/map-styles-to
 import { Link, Action } from '../../atoms';
 import ImageBlock from '../../blocks/ImageBlock';
 import ChevronDownIcon from '../../svgs/chevron-down';
-import CloseIcon from '../../svgs/close';
 import MenuIcon from '../../svgs/menu';
 
 export default function Header(props) {
@@ -27,10 +26,10 @@ export default function Header(props) {
             {...(enableAnnotations && { 'data-sb-object-id': props?.__metadata?.id })}
         >
             <div className="mx-auto max-w-7xl sb-header-inner">
-                <Link href="#main" className="sr-only">
-                    Skip to main content
+                <Link href="#main" className="es-skip-link">
+                    Ir para o conteúdo
                 </Link>
-                <HeaderVariants {...props} />
+                <nav aria-label="Navegação principal"><HeaderVariants {...props} /></nav>
             </div>
         </header>
     );
@@ -62,7 +61,7 @@ function HeaderLogoLeftPrimaryLeft(props) {
                 </div>
             )}
             {primaryLinks.length > 0 && (
-                <ul className="hidden mr-10 gap-x-10 lg:flex lg:items-center" {...(enableAnnotations && { 'data-sb-field-path': 'primaryLinks' })}>
+                <ul className="hidden mr-10 gap-x-4 lg:flex lg:items-center" {...(enableAnnotations && { 'data-sb-field-path': 'primaryLinks' })}>
                     <ListOfLinks links={primaryLinks} colors={colors} enableAnnotations={enableAnnotations} />
                 </ul>
             )}
@@ -87,7 +86,7 @@ function HeaderLogoLeftPrimaryCentered(props) {
             )}
             {primaryLinks.length > 0 && (
                 <ul
-                    className="absolute hidden w-auto -translate-x-1/2 -translate-y-1/2 lg:flex lg:items-center gap-x-10 left-1/2 top-1/2"
+                    className="absolute hidden w-auto -translate-x-1/2 -translate-y-1/2 lg:flex lg:items-center gap-x-4 left-1/2 top-1/2"
                     {...(enableAnnotations && { 'data-sb-field-path': 'primaryLinks' })}
                 >
                     <ListOfLinks links={primaryLinks} colors={colors} enableAnnotations={enableAnnotations} />
@@ -113,7 +112,7 @@ function HeaderLogoLeftPrimaryRight(props) {
                 </div>
             )}
             {primaryLinks.length > 0 && (
-                <ul className="hidden ml-auto lg:flex lg:items-center gap-x-10" {...(enableAnnotations && { 'data-sb-field-path': 'primaryLinks' })}>
+                <ul className="hidden ml-auto lg:flex lg:items-center gap-x-4" {...(enableAnnotations && { 'data-sb-field-path': 'primaryLinks' })}>
                     <ListOfLinks links={primaryLinks} colors={colors} enableAnnotations={enableAnnotations} />
                 </ul>
             )}
@@ -140,7 +139,7 @@ function HeaderLogoCenteredPrimaryLeft(props) {
                 </div>
             )}
             {primaryLinks.length > 0 && (
-                <ul className="hidden lg:flex lg:items-center gap-x-10" {...(enableAnnotations && { 'data-sb-field-path': 'primaryLinks' })}>
+                <ul className="hidden lg:flex lg:items-center gap-x-4" {...(enableAnnotations && { 'data-sb-field-path': 'primaryLinks' })}>
                     <ListOfLinks links={primaryLinks} colors={colors} enableAnnotations={enableAnnotations} />
                 </ul>
             )}
@@ -173,7 +172,7 @@ function HeaderLogoCenteredPrimaryCentered(props) {
             </div>
             {primaryLinks.length > 0 && (
                 <ul
-                    className="hidden mt-4 lg:flex lg:items-center lg:justify-center gap-x-10"
+                    className="hidden mt-4 lg:flex lg:items-center lg:justify-center gap-x-4"
                     {...(enableAnnotations && { 'data-sb-field-path': 'primaryLinks' })}
                 >
                     <ListOfLinks links={primaryLinks} colors={colors} enableAnnotations={enableAnnotations} />
@@ -184,58 +183,51 @@ function HeaderLogoCenteredPrimaryCentered(props) {
 }
 
 function MobileMenu(props) {
-    const { title, logo, primaryLinks = [], secondaryLinks = [], colors = 'bg-light-fg-dark', styles = {}, enableAnnotations } = props;
+    const { primaryLinks = [], secondaryLinks = [], enableAnnotations } = props;
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const trigger = useRef<HTMLButtonElement>(null);
+    const menuId = useId();
     const router = useRouter();
 
-    const openMobileMenu = () => {
-        setIsMenuOpen(true);
-        document.body.style.overflow = 'hidden';
-    };
-
-    const closeMobileMenu = () => {
-        setIsMenuOpen(false);
-        document.body.style.overflow = 'unset';
-    };
-
     useEffect(() => {
-        const handleRouteChange = () => {
-            setIsMenuOpen(false);
-            document.body.style.overflow = 'unset';
-        };
-        router.events.on('routeChangeStart', handleRouteChange);
-
+        const close = () => setIsMenuOpen(false);
+        router.events.on('routeChangeStart', close);
+        router.events.on('hashChangeStart', close);
         return () => {
-            router.events.off('routeChangeStart', handleRouteChange);
-            document.body.style.overflow = 'unset';
+            router.events.off('routeChangeStart', close);
+            router.events.off('hashChangeStart', close);
         };
     }, [router.events]);
 
     return (
-        <div className="ml-auto lg:hidden">
-            <button aria-label="Open Menu" title="Open Menu" className="p-2 -mr-1 focus:outline-none sb-mobile-menu-button" onClick={openMobileMenu}>
-                <span className="sr-only">Open Menu</span>
-                <MenuIcon className="w-6 h-6 fill-current" />
+        <div className="ml-auto lg:hidden" onKeyDown={(event) => {
+            if (isMenuOpen && event.key === 'Escape' && !event.defaultPrevented) {
+                setIsMenuOpen(false);
+                trigger.current?.focus();
+            }
+        }}>
+            <button
+                type="button"
+                ref={trigger}
+                aria-expanded={isMenuOpen}
+                aria-controls={menuId}
+                className="sb-mobile-menu-button"
+                onClick={() => setIsMenuOpen((open) => !open)}
+            >
+                <MenuIcon className="w-5 h-5 fill-current" />
+                <span>Menu</span>
             </button>
-            <div className={classNames(colors, 'fixed', 'inset-0', 'sb-mobile-menu-panel', styles?.self?.padding ?? 'p-4', 'overflow-y-auto', 'z-10', isMenuOpen ? 'block' : 'hidden')}>
-                <div className="flex flex-col min-h-full">
-                    <div className="flex items-center justify-between mb-10">
-                        {(title || logo?.url) && <SiteLogoLink title={title} logo={logo} enableAnnotations={enableAnnotations} />}
-                        <button aria-label="Close Menu" title="Close Menu" className="p-2 -mr-1 focus:outline-none sb-mobile-menu-button" onClick={closeMobileMenu}>
-                            <CloseIcon className="w-6 h-6 fill-current" />
-                        </button>
-                    </div>
-                    {primaryLinks.length > 0 && (
-                        <ul {...(enableAnnotations && { 'data-sb-field-path': 'primaryLinks' })}>
-                            <ListOfLinks links={primaryLinks} enableAnnotations={enableAnnotations} inMobileMenu />
-                        </ul>
-                    )}
-                    {secondaryLinks.length > 0 && (
-                        <ul {...(enableAnnotations && { 'data-sb-field-path': 'secondaryLinks' })}>
-                            <ListOfLinks links={secondaryLinks} enableAnnotations={enableAnnotations} inMobileMenu />
-                        </ul>
-                    )}
-                </div>
+            <div className="sb-mobile-menu-panel" id={menuId} hidden={!isMenuOpen}>
+                {primaryLinks.length > 0 && (
+                    <ul {...(enableAnnotations && { 'data-sb-field-path': 'primaryLinks' })}>
+                        <ListOfLinks links={primaryLinks} enableAnnotations={enableAnnotations} />
+                    </ul>
+                )}
+                {secondaryLinks.length > 0 && (
+                    <ul {...(enableAnnotations && { 'data-sb-field-path': 'secondaryLinks' })}>
+                        <ListOfLinks links={secondaryLinks} enableAnnotations={enableAnnotations} />
+                    </ul>
+                )}
             </div>
         </div>
     );
@@ -243,7 +235,7 @@ function MobileMenu(props) {
 
 function SiteLogoLink({ title, logo, enableAnnotations }) {
     return (
-        <Link href="/" className="flex items-center">
+        <Link href="/" className="es-header-logo">
             {logo && <ImageBlock {...logo} {...(enableAnnotations && { 'data-sb-field-path': 'logo' })} />}
             {title && (
                 <span className="h4" {...(enableAnnotations && { 'data-sb-field-path': 'title' })}>
@@ -254,132 +246,91 @@ function SiteLogoLink({ title, logo, enableAnnotations }) {
     );
 }
 
-function ListOfLinks(props) {
-    const { links = [], colors, enableAnnotations, inMobileMenu = false } = props;
-
+function ListOfLinks({ links = [], enableAnnotations }: { links: any[]; enableAnnotations?: boolean; colors?: string }) {
     return (
         <>
             {links.map((link, index) => {
-                if (link.__metadata.modelName === 'SubNav') {
-                    return (
-                        <LinkWithSubnav
-                            key={index}
-                            link={link}
-                            inMobileMenu={inMobileMenu}
-                            colors={colors}
-                            {...(enableAnnotations && { 'data-sb-field-path': `.${index}` })}
-                        />
-                    );
-                } else {
-                    return (
-                        <li
-                            key={index}
-                            className={classNames(inMobileMenu ? 'border-t' : 'py-2', {
-                                'py-4': inMobileMenu && link.__metadata.modelName === 'Button'
-                            })}
-                        >
-                            <Action
-                                {...link}
-                                className={classNames('whitespace-nowrap', inMobileMenu ? 'w-full' : 'text-sm', {
-                                    'justify-start py-3': inMobileMenu && link.__metadata.modelName === 'Link'
-                                })}
-                                {...(enableAnnotations && { 'data-sb-field-path': `.${index}` })}
-                            />
-                        </li>
-                    );
-                }
+                const fieldPath = enableAnnotations ? `.${index}` : undefined;
+                return link.__metadata?.modelName === 'SubNav' ? (
+                    <LinkWithSubnav key={index} link={link} fieldPath={fieldPath} />
+                ) : (
+                    <li key={index}><NavAction link={link} fieldPath={fieldPath} /></li>
+                );
             })}
         </>
     );
 }
 
-function LinkWithSubnav(props) {
-    const { link, colors, inMobileMenu = false } = props;
-    const [isSubNavOpen, setIsSubNavOpen] = useState(false);
-    const router = useRouter();
-    const fieldPath = props['data-sb-field-path'];
+function isCurrentPath(path: string, url: string) {
+    const current = path.split(/[?#]/)[0].replace(/\/$/, '') || '/';
+    return current === url || (url !== '/' && current.startsWith(`${url}/`));
+}
 
-    useEffect(() => {
-        const handleRouteChange = () => {
-            setIsSubNavOpen(false);
-            document.body.style.overflow = 'unset';
-        };
-        router.events.on('routeChangeStart', handleRouteChange);
-
-        return () => {
-            router.events.off('routeChangeStart', handleRouteChange);
-        };
-    }, [router.events]);
-
+function NavAction({ link, fieldPath }) {
+    const { asPath } = useRouter();
     return (
-        <li
-            className={classNames('relative', inMobileMenu ? 'border-t py-3' : 'py-2 group')}
-            onMouseLeave={
-                !process.env.stackbitPreview && !inMobileMenu
-                    ? () => {
-                          setIsSubNavOpen(false);
-                      }
-                    : undefined
-            }
-            data-sb-field-path={fieldPath}
-        >
-            <button
-                aria-expanded={isSubNavOpen ? 'true' : 'false'}
-                onMouseOver={
-                    !process.env.stackbitPreview && !inMobileMenu
-                        ? () => {
-                              setIsSubNavOpen(true);
-                          }
-                        : undefined
-                }
-                onClick={() => setIsSubNavOpen((prev) => !prev)}
-                className={classNames(
-                    'sb-component',
-                    'sb-component-block',
-                    'sb-component-link',
-                    link.labelStyle === 'secondary' ? 'sb-component-link-secondary' : 'sb-component-link-primary',
-                    'inline-flex',
-                    'items-center',
-                    inMobileMenu ? 'w-full' : 'text-sm',
-                    {
-                        'group-hover:no-underline hover:no-underline': !inMobileMenu && (link.labelStyle ?? 'primary') === 'primary',
-                        'group-hover:text-primary': !inMobileMenu && link.labelStyle === 'secondary'
-                    }
-                )}
-            >
-                <span {...(fieldPath && { 'data-sb-field-path': '.label' })}>{link.label}</span>
-                <ChevronDownIcon
-                    className={classNames('fill-current', 'shrink-0', 'h-4', 'w-4', isSubNavOpen && 'rotate-180', inMobileMenu ? 'ml-auto' : 'ml-1')}
-                />
-            </button>
-            {(link.links ?? []).length > 0 && (
-                <ul
-                    className={classNames(
-                        colors,
-                        inMobileMenu ? 'p-4 space-y-3' : 'absolute top-full left-0 w-44 border-t border-primary shadow-header z-10 px-6 pt-5 pb-6 space-y-4',
-                        isSubNavOpen ? 'block' : 'hidden'
-                    )}
-                    {...(fieldPath && { 'data-sb-field-path': '.links' })}
-                >
-                    <ListOfSubNavLinks links={link.links} hasAnnotations={!!fieldPath} inMobileMenu={inMobileMenu} />
-                </ul>
-            )}
-        </li>
+        <Action
+            {...link}
+            className="es-nav-link"
+            aria-current={isCurrentPath(asPath, link.url) ? 'page' : undefined}
+            {...(fieldPath && { 'data-sb-field-path': fieldPath })}
+        />
     );
 }
 
-function ListOfSubNavLinks({ links = [], hasAnnotations, inMobileMenu = false }) {
+function LinkWithSubnav({ link, fieldPath }) {
+    const [open, setOpen] = useState(false);
+    const trigger = useRef<HTMLButtonElement>(null);
+    const item = useRef<HTMLLIElement>(null);
+    const menuId = useId();
+    const router = useRouter();
+    const links = link.links ?? [];
+
+    useEffect(() => {
+        if (!open) return;
+        const close = () => setOpen(false);
+        const closeOutside = (event: PointerEvent) => {
+            if (!item.current?.contains(event.target as Node)) close();
+        };
+        router.events.on('routeChangeStart', close);
+        document.addEventListener('pointerdown', closeOutside);
+        return () => {
+            router.events.off('routeChangeStart', close);
+            document.removeEventListener('pointerdown', closeOutside);
+        };
+    }, [open, router.events]);
+
     return (
-        <>
-            {links.map((link, index) => (
-                <li key={index}>
-                    <Action
-                        {...link}
-                        className={classNames(inMobileMenu ? 'w-full justify-start' : 'text-sm')}
-                        {...(hasAnnotations && { 'data-sb-field-path': `.${index}` })}
-                    />
-                </li>
-            ))}
-        </>
+        <li ref={item} className="relative" data-sb-field-path={fieldPath}
+            onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+            }}
+            onKeyDown={(event) => {
+                if (event.key === 'Escape' && open) {
+                    event.preventDefault();
+                    setOpen(false);
+                    trigger.current?.focus();
+                }
+            }}
+        >
+            <button
+                ref={trigger}
+                type="button"
+                aria-expanded={open}
+                aria-controls={menuId}
+                onClick={() => setOpen((previous) => !previous)}
+                className={classNames('es-nav-link', 'es-nav-banks', {
+                    'es-nav-section-active': links.some((item) => isCurrentPath(router.asPath, item.url))
+                })}
+            >
+                <span {...(fieldPath && { 'data-sb-field-path': '.label' })}>{link.label}</span>
+                <ChevronDownIcon className={classNames('fill-current h-4 w-4', open && 'rotate-180')} />
+            </button>
+            <ul className="es-nav-submenu" id={menuId} hidden={!open} {...(fieldPath && { 'data-sb-field-path': '.links' })}>
+                {links.map((item, index) => (
+                    <li key={item.url}><NavAction link={item} fieldPath={fieldPath ? `.${index}` : undefined} /></li>
+                ))}
+            </ul>
+        </li>
     );
 }
