@@ -115,7 +115,7 @@ sections:
       subtitle:
         textAlign: center
 seo:
-  metaTitle: Pricing - Demo site
+  metaTitle: Banco de Dados Brasil | Escolarize
   metaDescription: This is the pricing page built with Netlify Create.
   socialImage: /images/main-hero.jpg
   type: Seo

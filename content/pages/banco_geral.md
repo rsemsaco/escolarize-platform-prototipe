@@ -115,7 +115,7 @@ sections:
 slug: /banco_geral
 seo:
   type: Seo
-  metaTitle: Pricing - Demo site
+  metaTitle: Banco de Dados Geral | Escolarize
   metaDescription: This is the pricing page built with Netlify Create.
   socialImage: /images/main-hero.jpg
   metaTags: []
