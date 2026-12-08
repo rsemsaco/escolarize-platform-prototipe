@@ -21,19 +21,26 @@ export default function SearchSidebar({
   onFilterChange,
   selectedFilters
 }: SearchSidebarProps) {
-  return (
-    <aside className="search-sidebar">
-      {/* 📊 Quantidade de Resultados */}
-      <div className="sidebar-section">
-        <h3 className="sidebar-title">Resultados</h3>
-        <p className="sidebar-count">
-          <strong>{results.length}</strong> artigos encontrados
-        </p>
-      </div>
+  const [expanded, setExpanded] = React.useState(false);
+  const filterId = React.useId();
 
-      {/* 📅 Filtro por Data */}
-      <div className="sidebar-section">
-        <h4 className="sidebar-subtitle">Data de Publicação</h4>
+  return (
+    <aside className="search-sidebar" aria-label="Filtros e contagem">
+      <p className="sidebar-count" role="status">
+        <strong>{results.length}</strong> {results.length === 1 ? 'artigo encontrado' : 'artigos encontrados'}
+      </p>
+      <button
+        type="button"
+        className="search-toolbar-button filter-toggle"
+        aria-expanded={expanded}
+        aria-controls={filterId}
+        onClick={() => setExpanded((open) => !open)}
+      >
+        {expanded ? 'Ocultar filtros' : 'Mostrar filtros'}
+      </button>
+      <div id={filterId} className="filter-panel" data-expanded={expanded}>
+      <fieldset className="sidebar-section">
+        <legend className="sidebar-subtitle">Data de Publicação</legend>
         <div className="filter-group">
           <label className="filter-option">
             <input
@@ -58,11 +65,10 @@ export default function SearchSidebar({
             </label>
           ))}
         </div>
-      </div>
+      </fieldset>
 
-      {/* 📰 Filtro por Revista */}
-      <div className="sidebar-section">
-        <h4 className="sidebar-subtitle">Revista</h4>
+      <fieldset className="sidebar-section">
+        <legend className="sidebar-subtitle">Revista</legend>
         <div className="filter-group">
           <label className="filter-option">
             <input
@@ -85,11 +91,10 @@ export default function SearchSidebar({
             </label>
           ))}
         </div>
-      </div>
+      </fieldset>
 
-      {/* 🏷️ Filtro por Marcador */}
-      <div className="sidebar-section">
-        <h4 className="sidebar-subtitle">Marcador</h4>
+      <fieldset className="sidebar-section">
+        <legend className="sidebar-subtitle">Marcador</legend>
         <div className="filter-group">
           <label className="filter-option">
             <input
@@ -112,7 +117,7 @@ export default function SearchSidebar({
             </label>
           ))}
         </div>
-      </div>
+      </fieldset>
 
       {(selectedFilters.year || selectedFilters.magazine || selectedFilters.tag) && (
         <button
@@ -127,6 +132,7 @@ export default function SearchSidebar({
           Limpar filtros
         </button>
       )}
+      </div>
     </aside>
   );
 }

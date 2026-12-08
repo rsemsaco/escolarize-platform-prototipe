@@ -3,12 +3,13 @@ title: Banco Brasileiro
 slug: banco_brasileiro
 sections:
   - title:
-      text: Banco de Dados
+      text: Banco de Dados · Brasil
       color: text-dark
       styles:
         self:
           textAlign: center
       type: TitleBlock
+    elementId: consulta-brasil
     subtitle: Amostras do Território Brasileiro
     firebaseCollection: Artigos_Brasil
     type: PricingSection

@@ -10,17 +10,19 @@ import TitleBlock from '../../blocks/TitleBlock';
 import { Action, Badge } from '../../atoms';
 
 export default function GenericSection(props) {
-    const { elementId, colors, backgroundImage, badge, title, subtitle, text, actions = [], media, styles = {}, enableAnnotations } = props;
+    const { elementId, colors, backgroundImage, badge, title, headingTag, subtitle, text, actions = [], media, styles = {}, enableAnnotations } = props;
     const flexDirection = styles?.self?.flexDirection ?? 'row';
     const alignItems = styles?.self?.alignItems ?? 'flex-start';
     const hasTextContent = !!(badge?.url || title?.text || subtitle || text || actions.length > 0);
     const hasMedia = !!(media && (media?.url || (media?.fields ?? []).length > 0));
+    const hero = elementId === 'inicio-escolarize';
+    const editorial = ['sobre-o-projeto', 'vertente-historico-cultural', 'metodologia', 'contato'].includes(elementId);
     const hasXDirection = flexDirection === 'row' || flexDirection === 'row-reverse';
 
     return (
         <Section
             elementId={elementId}
-            className="sb-component-generic-section"
+            className={classNames('sb-component-generic-section', { 'es-home-hero es-organic': hero, 'es-editorial-section es-organic': editorial })}
             colors={colors}
             backgroundImage={backgroundImage}
             styles={styles?.self}
@@ -50,6 +52,7 @@ export default function GenericSection(props) {
                         {title && (
                             <TitleBlock
                                 {...title}
+                                as={headingTag}
                                 className={classNames({ 'mt-4': badge?.label })}
                                 {...(enableAnnotations && { 'data-sb-field-path': '.title' })}
                             />

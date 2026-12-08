@@ -1,15 +1,16 @@
 ---
 type: PageLayout
-title: Banco Brasileiro
+title: Banco Latino-Americano
 sections:
   - type: PricingSection
     title:
       type: TitleBlock
-      text: Banco de Dados
+      text: Banco de Dados · América Latina
       color: text-dark
       styles:
         self:
           textAlign: center
+    elementId: consulta-latinoamerica
     subtitle: Amostras do Território Latinoamericano
     firebaseCollection: Artigos_AM
     plans:

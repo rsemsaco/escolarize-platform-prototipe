@@ -5,11 +5,12 @@ sections:
   - type: PricingSection
     title:
       type: TitleBlock
-      text: Banco de Dados
+      text: Banco de Dados · Geral
       color: text-dark
       styles:
         self:
           textAlign: center
+    elementId: consulta-geral
     subtitle: Amostras Gerais
     plans:
       - type: PricingPlan

@@ -416,8 +416,7 @@ svg {
 .sb-carousel-prev:focus-visible,
 .sb-carousel-next:focus-visible,
 .search-toolbar-button:focus-visible,
-.filter-option input:focus-visible,
-.modal-close-btn:focus-visible {
+.filter-option input:focus-visible {
     outline: 2px solid var(--es-focus);
     outline-offset: 3px;
 }

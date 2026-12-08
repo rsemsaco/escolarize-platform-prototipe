@@ -1,10 +1,10 @@
 ---
-title: Home
+title: Escolarize
 slug: /
 sections:
   - type: GenericSection
     title:
-      text: "Banco de Dados\_ Psicologia Escolar e Educacional"
+      text: Banco de Dados de Psicologia Escolar e Educacional
       color: text-dark
       type: TitleBlock
     subtitle: Brasil & América Latina
@@ -20,7 +20,7 @@ sections:
         showIcon: false
         icon: arrowRight
         iconPosition: right
-        style: secondary
+        style: primary
         elementId: ''
         type: Button
       - label: Saiba Mais
@@ -33,15 +33,18 @@ sections:
         elementId: ''
         type: Link
     media:
-      url: /images/ChatGPT Image 22 de ago. de 2026, 11_45_39.png
-      altText: Unblock your team boost your time to production preview
+      url: /images/escolarize-hero.webp
+      width: 1280
+      height: 730
+      fetchPriority: high
+      altText: Ilustração com livros, materiais escolares e visualizações de dados
       elementId: ''
       type: ImageBlock
     badge:
       label: Escolarize
       color: text-primary
       type: Badge
-    elementId: ''
+    elementId: inicio-escolarize
     colors: bg-light-fg-dark
     styles:
       self:
@@ -72,7 +75,11 @@ sections:
           Graduando em Psicologia na Universidade de São Paulo, Bolsista do
           Programa Unificado de Bolsas
         image:
-          url: /images/Captura de tela 2025-09-10 140259.png
+          url: /images/escolarize-ricardo.webp
+          width: 576
+          height: 720
+          loading: lazy
+          decoding: async
           altText: Placeholder Image
           styles:
             self:
@@ -96,7 +103,11 @@ sections:
           Professora Doutora em Psicologia Escolar e Educacional pela
           Universidade de São Paulo
         image:
-          url: /images/enhanced_image.png
+          url: /images/escolarize-marilene.webp
+          width: 651
+          height: 720
+          loading: lazy
+          decoding: async
           altText: Placeholder image
           styles:
             self:
@@ -122,7 +133,11 @@ sections:
           Professora Doutora em Psicologia Escolar e Educacional pela
           Universidade de Catalão
         image:
-          url: /images/enhanced_image_3.png
+          url: /images/escolarize-janaina.webp
+          width: 576
+          height: 720
+          loading: lazy
+          decoding: async
           altText: Placeholder image
           styles:
             self:
@@ -155,28 +170,18 @@ sections:
     type: FeaturedItemsSection
     elementId: idealizadoresdoprojeto
   - subtitle: Instituições Contribuintes
+    elementId: instituicoes
     images:
       - url: /images/OIP.jpg
-        altText: Empathy logo
-        type: ImageBlock
-      - altText: Wellster logo
+        altText: Universidade de São Paulo (USP)
         type: ImageBlock
       - url: /images/logo cnpq.png
-        altText: Vise logo
+        altText: CNPq
         type: ImageBlock
       - url: /images/CAPES_logo_resized.png
-        altText: Contentful logo
+        altText: CAPES
         type: ImageBlock
-      - url: /images/OIP.jpg
-        altText: Telus logo
-        type: ImageBlock
-      - url: /images/logo cnpq.png
-        altText: Sanity logo
-        type: ImageBlock
-      - url: /images/CAPES_logo_resized.png
-        altText: Rangle logo
-        type: ImageBlock
-    motion: move-to-left
+    motion: static
     colors: bg-light-fg-dark
     styles:
       self:
@@ -184,7 +189,6 @@ sections:
       subtitle:
         textAlign: center
         fontWeight: 500
-        fontStyle: italic
     type: ImageGallerySection
   - type: FeaturedItemsSection
     title:
@@ -200,13 +204,13 @@ sections:
         title: Brasil
         subtitle: Banco de Dados
         text: >+
-          <div style="text-align: left">###### Com mais de 20k publicações
-          científicas, este banco conta com diversas publicações
-          predominantemente do **território brasileiro**.</div>
+          Com mais de **20k publicações científicas**,
+          este banco conta com diversas publicações
+          predominantemente do **território brasileiro**.
 
         actions:
           - type: Button
-            label: Utilizar
+            label: Consultar
             altText: ''
             url: /banco_brasileiro
             showIcon: true
@@ -214,7 +218,7 @@ sections:
             iconPosition: right
             style: secondary
             elementId: ''
-        elementId: null
+        elementId: entrada-brasil
         colors: bg-neutralAlt-fg-dark
         styles:
           self:
@@ -229,7 +233,7 @@ sections:
             textAlign: left
         image:
           type: ImageBlock
-          altText: Lightning bolt symbol on red background
+          altText: ''
           elementId: ''
           url: /images/icon1.svg
           styles:
@@ -238,17 +242,17 @@ sections:
       - title: América Latina
         subtitle: Banco de Dados
         text: >+
-          ###### Com mais de 30k publicações científicas, este banco conta com
+          Com mais de **30k publicações científicas**, este banco conta com
           diversas publicações predominantemente **latinoamericanas**.
 
         image:
           url: /images/icon2.svg
-          altText: Featured icon two
+          altText: ''
           elementId: ''
           type: ImageBlock
         actions:
           - type: Button
-            label: Utilizar
+            label: Consultar
             altText: ''
             url: /banco_latinoamericano
             showIcon: true
@@ -256,6 +260,7 @@ sections:
             iconPosition: right
             style: secondary
             elementId: ''
+        elementId: entrada-latinoamerica
         colors: bg-neutralAlt-fg-dark
         styles:
           self:
@@ -272,17 +277,17 @@ sections:
       - title: Geral
         subtitle: Banco de Dados
         text: >+
-          ###### Com mais de 50k publicações científicas, este banco representa
+          Com mais de **50k publicações científicas**, este banco representa
           a **junção das publicações** Brasileiras e Latinoamericanas.
 
         image:
           url: /images/icon3.svg
-          altText: Featured icon three
+          altText: ''
           elementId: ''
           type: ImageBlock
         actions:
           - type: Button
-            label: Utilizar
+            label: Consultar
             altText: ''
             url: /banco_geral
             showIcon: true
@@ -290,6 +295,7 @@ sections:
             iconPosition: right
             style: secondary
             elementId: ''
+        elementId: entrada-geral
         colors: bg-neutralAlt-fg-dark
         styles:
           self:
@@ -340,8 +346,9 @@ sections:
           textAlign: center
       type: TitleBlock
     subtitle: Explorando Fronteiras
+    elementId: sobre-o-projeto
     text: >+
-      <div style="text-align: center">###### *O projeto, desenvolvido ao longo
+      <div style="text-align: center">O projeto, desenvolvido ao longo
       de dois anos por alunos bolsistas e vinculado ao Laboratório
       Interinstitucional de Estudos e Pesquisas em Psicologia Escolar (LIEPPE),
       dedicou-se a mapear publicações científicas produzidas entre 2010 e 2023
@@ -349,7 +356,7 @@ sections:
       indicadores longitudinais inéditos e na construção de um acervo que
       oferece uma visão abrangente da produção científica brasileira e
       latino-americana, fortalecendo o campo, incentivando novas pesquisas e
-      subsidiando a formulação de políticas públicas mais eficazes.*</div>
+      subsidiando a formulação de políticas públicas mais eficazes.</div>
 
     badge:
       label: Escolarize
@@ -368,8 +375,12 @@ sections:
     type: GenericSection
     media:
       type: ImageBlock
-      url: /images/pexels-pixabay-159866.jpg
-      altText: Image alt text placeholder
+      url: /images/escolarize-projeto.webp
+      width: 1200
+      height: 805
+      loading: lazy
+      decoding: async
+      altText: Estantes com livros em uma biblioteca
       elementId: ''
       styles:
         self:
@@ -379,6 +390,7 @@ sections:
       color: text-dark
       type: TitleBlock
     subtitle: Vertente Histórico-Cultural
+    elementId: vertente-historico-cultural
     text: >
       Contando com mais de **50.000 produções científicas**, o projeto foi
       pioneiro na criação de um acervo de dados direcionado exclusivamente à
@@ -417,6 +429,7 @@ sections:
       color: text-dark
       type: TitleBlock
     subtitle: Computação Consciente
+    elementId: metodologia
     text: >
       Mais de **300 buscas avançadas** em plataformas abertas foram realizadas
       por meio de automações em fluxos de pesquisa.
@@ -570,6 +583,7 @@ sections:
       color: text-dark
       type: TitleBlock
     subtitle: Queremos te Conhecer
+    elementId: contato
     text: >
       Convidamos pesquisadores, estudantes e interessados a entrarem em contato
       para participação em futuros projetos e iniciativas do LIEPPE. Sua
@@ -579,21 +593,21 @@ sections:
     media:
       fields:
         - name: name
-          label: Name
+          label: Nome
           hideLabel: true
           placeholder: Seu nome
           isRequired: true
           width: full
           type: TextFormControl
         - name: email
-          label: Email
+          label: E-mail
           hideLabel: true
           placeholder: Seu e-mail
           isRequired: true
           width: full
           type: EmailFormControl
         - name: message
-          label: Message
+          label: Mensagem
           hideLabel: true
           placeholder: Sua mensagem
           width: full
