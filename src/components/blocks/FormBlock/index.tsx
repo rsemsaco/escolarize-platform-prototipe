@@ -6,7 +6,8 @@ import { mapStylesToClassNames as mapStyles } from '../../../utils/map-styles-to
 import SubmitButtonFormControl from './SubmitButtonFormControl';
 
 export default function FormBlock(props) {
-    const formRef = React.createRef<HTMLFormElement>();
+    const formRef = React.useRef<HTMLFormElement>(null);
+    const [status, setStatus] = React.useState<'idle' | 'sending' | 'success' | 'error'>('idle');
     const { fields = [], elementId, submitButton, className, styles = {}, 'data-sb-field-path': fieldPath } = props;
 
     if (fields.length === 0) {
@@ -16,6 +17,8 @@ export default function FormBlock(props) {
     async function handleSubmit(event) {
         event.preventDefault();
 
+        if (status === 'sending') return;
+        setStatus('sending');
         const data = new FormData(formRef.current);
         const value = Object.fromEntries(data.entries());
 
@@ -28,17 +31,15 @@ export default function FormBlock(props) {
                 body: JSON.stringify(value),
             });
 
-            const result = await response.json();
-
             if (response.ok) {
-                alert('✅ Mensagem enviada com sucesso!');
+                setStatus('success');
                 formRef.current.reset();
             } else {
-                alert(`❌ Erro: ${result.error}`);
+                setStatus('error');
             }
         } catch (error) {
             console.error('Erro ao enviar:', error);
-            alert('❌ Erro ao enviar mensagem. Tente novamente.');
+            setStatus('error');
         }
     }
 
@@ -85,9 +86,14 @@ export default function FormBlock(props) {
             </div>
             {submitButton && (
                 <div className={classNames('mt-8', 'flex', mapStyles({ justifyContent: styles?.self?.justifyContent ?? 'flex-start' }))}>
-                    <SubmitButtonFormControl {...submitButton} {...(fieldPath && { 'data-sb-field-path': '.submitButton' })} />
+                    <SubmitButtonFormControl {...submitButton} disabled={status === 'sending'} {...(fieldPath && { 'data-sb-field-path': '.submitButton' })} />
                 </div>
             )}
+            <div className="es-form-feedback" role="status" data-error={status === 'error'}>
+                {status === 'sending' && 'Enviando mensagem…'}
+                {status === 'success' && 'Mensagem enviada com sucesso.'}
+                {status === 'error' && 'O envio encontrou um erro. Tente novamente.'}
+            </div>
         </form>
     );
 }

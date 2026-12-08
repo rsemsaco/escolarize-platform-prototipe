@@ -16,12 +16,12 @@ export default function PostLayout(props) {
 
     return (
         <BaseLayout page={page} site={site}>
-            <main id="main" className="sb-layout sb-post-layout">
+            <main id="main" tabIndex={-1} className="sb-layout sb-post-layout">
                 <article className="px-4 py-16 sm:py-28">
                     <div className="mx-auto max-w-screen-2xl">
-                        <header className="max-w-4xl mx-auto mb-12 text-center">
+                        <header className="es-article-header es-organic max-w-4xl mx-auto mb-12 text-center">
                             <h1 {...(enableAnnotations && { 'data-sb-field-path': 'title' })}>{title}</h1>
-                            <div className="mt-4 text-sm uppercase">
+                            <div className="es-post-meta mt-4 text-sm">
                                 <time dateTime={dateTimeAttr} {...(enableAnnotations && { 'data-sb-field-path': 'date' })}>
                                     {formattedDate}
                                 </time>

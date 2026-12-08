@@ -1,15 +1,16 @@
 ---
 type: PageLayout
-title: Banco Brasileiro
+title: Banco Latino-Americano
 sections:
   - type: PricingSection
     title:
       type: TitleBlock
-      text: Banco de Dados
+      text: Banco de Dados · América Latina
       color: text-dark
       styles:
         self:
           textAlign: center
+    elementId: consulta-latinoamerica
     subtitle: Amostras do Território Latinoamericano
     firebaseCollection: Artigos_AM
     plans:
@@ -116,7 +117,7 @@ sections:
 slug: banco_latinoamericano
 seo:
   type: Seo
-  metaTitle: Pricing - Demo site
+  metaTitle: Banco de Dados América Latina | Escolarize
   metaDescription: This is the pricing page built with Netlify Create.
   socialImage: /images/main-hero.jpg
   metaTags: []

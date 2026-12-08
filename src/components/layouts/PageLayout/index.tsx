@@ -8,11 +8,12 @@ export default function PageLayout(props) {
     const BaseLayout = getBaseLayoutComponent(page.baseLayout, site.baseLayout);
     const { enableAnnotations = true } = site;
     const { title, sections = [] } = page;
+    const firstSectionTitle = sections[0]?.title?.text;
 
     return (
         <BaseLayout page={page} site={site}>
-            <main id="main" className="sb-layout sb-page-layout">
-                {title && (
+            <main id="main" tabIndex={-1} className="sb-layout sb-page-layout">
+                {title && !firstSectionTitle && (
                     <h1 className="sr-only" {...(enableAnnotations && { 'data-sb-field-path': 'title' })}>
                         {title}
                     </h1>
@@ -28,6 +29,7 @@ export default function PageLayout(props) {
                                 <Component
                                     key={index}
                                     {...section}
+                                    headingTag={index === 0 && firstSectionTitle ? 'h1' : 'h2'}
                                     enableAnnotations={enableAnnotations}
                                     {...(enableAnnotations && { 'data-sb-field-path': `sections.${index}` })}
                                 />

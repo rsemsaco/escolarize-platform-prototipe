@@ -29,6 +29,7 @@ export default function PostFeedItem(props) {
             href={getPageUrl(post)}
             className={classNames(
                 'sb-card',
+                'es-post-card',
                 'block',
                 post.colors ?? 'bg-light-fg-dark',
                 post.styles?.self?.margin ? mapStyles({ margin: post.styles?.self?.margin }) : undefined,
@@ -51,6 +52,8 @@ export default function PostFeedItem(props) {
                 {hasThumbnail && (
                     <ImageBlock
                         {...post.featuredImage}
+                        loading="lazy"
+                        decoding="async"
                         className={classNames({
                             'xs:w-[50%] xs:shrink-0': hasBigThumbnail && (flexDirection === 'row' || flexDirection === 'row-reversed'),
                             'xs:w-[28.4%] xs:shrink-0': !hasBigThumbnail && (flexDirection === 'row' || flexDirection === 'row-reversed')
@@ -96,7 +99,7 @@ function PostAttribution({ showDate, showAuthor, date, author, className = '', h
         return null;
     }
     return (
-        <div className={classNames('text-sm', 'uppercase', className)}>
+        <div className={classNames('es-post-meta', 'text-sm', className)}>
             {showAuthor && author && (
                 <>
                     <span {...(hasAnnotations && { 'data-sb-field-path': 'author' })}>

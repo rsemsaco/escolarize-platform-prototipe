@@ -34,7 +34,7 @@ export default function PostFeedSection(props) {
     return (
         <Section
             elementId={elementId}
-            className="sb-component-post-feed-section"
+            className={classNames('sb-component-post-feed-section', { 'es-institutional-intro es-organic': elementId === 'publicacoes-introducao' })}
             colors={colors}
             backgroundImage={backgroundImage}
             styles={styles?.self}
@@ -45,6 +45,7 @@ export default function PostFeedSection(props) {
                 {title && (
                     <TitleBlock
                         {...title}
+                        as={props.headingTag}
                         className={classNames('w-full', 'max-w-sectionBody', { 'mt-4': badge?.label })}
                         {...(enableAnnotations && { 'data-sb-field-path': '.title' })}
                     />

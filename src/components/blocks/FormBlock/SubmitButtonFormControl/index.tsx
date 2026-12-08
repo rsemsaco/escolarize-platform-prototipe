@@ -12,6 +12,7 @@ export default function SubmitButtonFormControl(props) {
     return (
         <button
             type="submit"
+            disabled={props.disabled}
             id={elementId}
             className={classNames(
                 'sb-component',

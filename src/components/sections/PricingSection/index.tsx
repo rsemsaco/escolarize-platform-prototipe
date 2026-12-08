@@ -9,20 +9,22 @@ import TitleBlock from '../../blocks/TitleBlock';
 import ImageBlock from '../../blocks/ImageBlock';
 import { Action, Badge } from '../../atoms';
 import SearchSidebar from './SearchSidebar';
+import PublicationDialog from './PublicationDialog';
 
 // 🔑 Firebase
 import { db } from '../../../utils/firebaseConfig';
 import { collection, getDocs } from 'firebase/firestore';
 
 export default function PricingSection(props: any) {
-  const { elementId, colors, backgroundImage, badge, title, subtitle, plans = [], styles = {}, enableAnnotations } = props;
+  const { elementId, colors, backgroundImage, badge, title, headingTag, subtitle, plans = [], styles = {}, enableAnnotations } = props;
 
   // 🔎 Estados da busca
   const [queryText, setQueryText] = React.useState('');
   const [field, setField] = React.useState('all');
   const [results, setResults] = React.useState<any[]>([]);
   const [loading, setLoading] = React.useState(false);
-  const [showModal, setShowModal] = React.useState(false);
+  const [hasSearched, setHasSearched] = React.useState(false);
+  const [searchError, setSearchError] = React.useState(false);
   const [selectedItem, setSelectedItem] = React.useState<any>(null);
   const [selectedFilters, setSelectedFilters] = React.useState({
     year: '',
@@ -92,7 +94,9 @@ export default function PricingSection(props: any) {
 
   // 🔍 Função de busca no Firestore
   const handleSearch = async () => {
-    if (!queryText.trim()) return;
+    if (!queryText.trim() || loading) return;
+    setHasSearched(true);
+    setSearchError(false);
     setLoading(true);
 
     try {
@@ -120,7 +124,8 @@ export default function PricingSection(props: any) {
       setResults(filtered);
       setSelectedFilters({ year: '', magazine: '', tag: '' });
     } catch (error) {
-      console.error('❌ Erro ao buscar no Firebase:', error);
+      console.error('Erro ao buscar no Firebase:', error);
+      setSearchError(true);
       setResults([]);
     }
 
@@ -155,78 +160,68 @@ export default function PricingSection(props: any) {
     >
       <div className={classNames('w-full', 'flex', 'flex-col', mapStyles({ alignItems: styles?.self?.justifyContent ?? 'flex-start' }))}>
 
-        {/* Badge */}
-        {badge && <Badge {...badge} className="w-full max-w-sectionBody" {...(enableAnnotations && { 'data-sb-field-path': '.badge' })} />}
+        <div className="es-database-intro es-organic">
+          {badge && <Badge {...badge} {...(enableAnnotations && { 'data-sb-field-path': '.badge' })} />}
+          {title && (
+            <TitleBlock
+              {...title}
+              as={headingTag}
+              {...(enableAnnotations && { 'data-sb-field-path': '.title' })}
+            />
+          )}
+          {subtitle && (
+            <p className="es-database-subtitle" {...(enableAnnotations && { 'data-sb-field-path': '.subtitle' })}>
+              {subtitle}
+            </p>
+          )}
 
-        {/* Título */}
-        {title && (
-          <TitleBlock
-            {...title}
-            className={classNames('w-full', 'max-w-sectionBody', { 'mt-4': badge?.label })}
-            {...(enableAnnotations && { 'data-sb-field-path': '.title' })}
-          />
-        )}
-
-        {/* Subtítulo */}
-        {subtitle && (
-          <p
-            className={classNames(
-              'w-full',
-              'max-w-sectionBody',
-              'text-lg',
-              'sm:text-2xl',
-              styles?.subtitle ? mapStyles(styles?.subtitle) : undefined,
-              { 'mt-4': badge?.label || title?.text }
-            )}
-            {...(enableAnnotations && { 'data-sb-field-path': '.subtitle' })}
+          <form
+            role="search"
+            aria-label="Consultar acervo"
+            className="search-toolbar"
+            onSubmit={(event) => {
+              event.preventDefault();
+              void handleSearch();
+            }}
           >
-            {subtitle}
-          </p>
-        )}
-
-        {/* 🔎 Barra de pesquisa */}
-        <div className="search-toolbar">
-          <select
-            aria-label="Campo de pesquisa"
-            value={field}
-            onChange={(e) => setField(e.target.value)}
-            className="search-toolbar-select"
-          >
-            <option value="all">Todos</option>
-            <option value="Todos os autores">Autores</option>
-            <option value="Título do Documento">Título</option>
-            <option value="Marcador">Marcador</option>
-          </select>
-          <input
-            type="text"
-            placeholder="Digite sua pesquisa..."
-            value={queryText}
-            onChange={(e) => setQueryText(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-            className="search-toolbar-input"
-          />
-          <button
-            type="button"
-            onClick={handleSearch}
-            className="search-toolbar-button search-toolbar-button-primary"
-          >
-            Pesquisar
-          </button>
-          <button
-            type="button"
-            onClick={exportCSV}
-            className="search-toolbar-button"
-          >
-            Exportar CSV
-          </button>
+            <select
+              aria-label="Campo de pesquisa"
+              value={field}
+              onChange={(event) => setField(event.target.value)}
+              className="search-toolbar-select"
+            >
+              <option value="all">Todos os campos</option>
+              <option value="Todos os autores">Autores</option>
+              <option value="Título do Documento">Título</option>
+              <option value="Marcador">Marcador</option>
+            </select>
+            <input
+              type="search"
+              aria-label="Termo de pesquisa"
+              placeholder="Digite sua pesquisa..."
+              value={queryText}
+              onChange={(event) => setQueryText(event.target.value)}
+              className="search-toolbar-input"
+            />
+            <button type="submit" disabled={loading} className="search-toolbar-button search-toolbar-button-primary">
+              Pesquisar
+            </button>
+            <button type="button" onClick={exportCSV} className="search-toolbar-button">
+              Exportar CSV
+            </button>
+          </form>
         </div>
 
-        {/* 📋 Resultados + Sidebar */}
-        {loading && <div className="search-loading">Carregando...</div>}
-        {!loading && !results.length && queryText && <div className="search-empty"><p>Nenhum resultado encontrado.</p></div>}
+        <div className="search-announcement" role="status">
+          {loading && <p className="search-loading">Carregando publicações…</p>}
+          {!loading && searchError && <p className="search-error">A consulta encontrou um erro. Tente novamente.</p>}
+          {!loading && hasSearched && !searchError && !results.length && (
+            <p className="search-empty">Nenhum resultado encontrado.</p>
+          )}
+        </div>
 
         {!loading && results.length > 0 && (
-          <div className="search-results-container mb-6">
+          <div className="search-results-container">
             <SearchSidebar
               results={filteredResults}
               years={years}
@@ -238,75 +233,42 @@ export default function PricingSection(props: any) {
 
             <div className="search-results-main">
               {!filteredResults.length && (
-                <div className="search-empty">
-                  <p>Nenhum artigo corresponde aos filtros selecionados.</p>
-                </div>
+                <p className="search-empty" role="status">Nenhum artigo corresponde aos filtros selecionados.</p>
               )}
 
               {filteredResults.map((item, index) => (
-                <div
-                  key={index}
-                  className="search-result-item"
-                  onClick={() => { setSelectedItem(item); setShowModal(true); }}
-                >
-                  <h3 className="search-result-title">{item["Título do Documento"]}</h3>
+                <article key={index} className="search-result-item">
+                  <h3 className="search-result-title">
+                    <button type="button" onClick={() => setSelectedItem(item)}>
+                      {item['Título do Documento']}
+                    </button>
+                  </h3>
+                  <p className="search-result-authors">{item['Todos os autores']}</p>
                   <p className="search-result-meta">
-                    {item["Todos os autores"]} - {item["Revista"]} ({item["Data de Publicação"]})
+                    <span>{item['Revista']}</span>
+                    {item['Data de Publicação'] && <span className="search-result-date">{item['Data de Publicação']}</span>}
                   </p>
-                </div>
+                </article>
               ))}
             </div>
           </div>
         )}
 
-        {/* Modal de detalhes */}
-        {showModal && selectedItem && (
-          <div
-            className="modal-overlay"
-            onClick={() => setShowModal(false)}
-          >
-            <div
-              className="modal-content"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="modal-header">
-                <h3 className="modal-title">{selectedItem["Título do Documento"]}</h3>
-              </div>
-              <div className="modal-field"><span className="modal-label">Autores</span><div className="modal-value">{selectedItem["Todos os autores"] || 'N/A'}</div></div>
-              <div className="modal-field"><span className="modal-label">Revista</span><div className="modal-value">{selectedItem["Revista"] || 'N/A'}</div></div>
-              <div className="modal-field"><span className="modal-label">Data de Publicação</span><div className="modal-value">{selectedItem["Data de Publicação"] || 'N/A'}</div></div>
-              <div className="modal-field">
-                <span className="modal-label">URL</span>
-                <div className="modal-value">
-                  {selectedItem["URL"] ? <a href={selectedItem["URL"]} target="_blank" rel="noreferrer">{selectedItem["URL"]}</a> : 'N/A'}
-                </div>
-              </div>
-              <div className="modal-field"><span className="modal-label">Marcador</span><div className="modal-value">{selectedItem["Marcador"] || 'N/A'}</div></div>
-              <button className="modal-close-btn" onClick={() => setShowModal(false)}>
-                Fechar
-              </button>
-            </div>
-          </div>
-        )}
+        {selectedItem && <PublicationDialog item={selectedItem} onClose={() => setSelectedItem(null)} />}
 
         {/* Planos originais */}
         {plans.length > 0 && (
-          <div className={classNames('w-full', 'overflow-x-hidden', { 'mt-12': !!(badge?.label || title?.text || subtitle) })}>
+          <div className={classNames('w-full', 'es-database-resources', { 'mt-12': !!(badge?.label || title?.text || subtitle) })}>
             <div
               className={classNames(
-                'flex',
-                'flex-wrap',
-                'items-stretch',
-                mapStyles({ justifyContent: styles?.self?.justifyContent ?? 'flex-start' }),
-                'gap-y-10',
-                '-mx-5'
+                'grid gap-5 md:grid-cols-3'
               )}
               {...(enableAnnotations && { 'data-sb-field-path': '.plans' })}
             >
               {plans.map((plan: any, index: number) => (
                 <div
                   key={index}
-                  className="px-5 basis-full max-w-full sm:basis-5/6 sm:max-w-[83.33333%] md:basis-2/3 md:max-w-[66.66667%] lg:basis-1/3 lg:max-w-[33.33333%]"
+                  className="min-w-0"
                 >
                   <PricingPlan {...plan} hasSectionTitle={!!title?.text} {...(enableAnnotations && { 'data-sb-field-path': `.${index}` })} />
                 </div>
@@ -329,6 +291,7 @@ function PricingPlan(props: any) {
       id={elementId}
       className={classNames(
         'sb-card',
+        'es-database-resource',
         'h-full',
         colors,
         styles?.self?.margin ? mapStyles({ margin: styles?.self?.margin }) : undefined,
@@ -361,7 +324,7 @@ function PricingPlan(props: any) {
         >
           {title && (
             <TitleTag
-              className="text-xl font-normal normal-case tracking-normal no-underline"
+              className="text-xl font-semibold normal-case tracking-normal no-underline"
               {...(fieldPath && { 'data-sb-field-path': '.title' })}
             >
               {title}

@@ -15,7 +15,8 @@ export default function Action(props) {
     return (
         <Link
             href={url}
-            aria-label={altText}
+            aria-label={altText || undefined}
+            aria-current={props['aria-current']}
             id={elementId}
             className={classNames(
                 'sb-component',

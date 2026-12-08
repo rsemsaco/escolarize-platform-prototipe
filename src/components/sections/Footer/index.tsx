@@ -26,19 +26,20 @@ export default function Footer(props) {
                 'sb-component',
                 'sb-component-footer',
                 colors,
+                'es-organic',
                 styles?.self?.margin ? mapStyles({ padding: styles?.self?.margin }) : undefined,
                 styles?.self?.padding ? mapStyles({ padding: styles?.self?.padding }) : 'px-4 py-28'
             )}
             {...(enableAnnotations && { 'data-sb-object-id': props?.__metadata?.id })}
         >
-            <div className="mx-auto max-w-7xl">
+            <div className="es-footer-inner mx-auto max-w-7xl">
                 <div className="grid sm:grid-cols-3 lg:grid-cols-4 gap-8">
                     {(logo?.url || title || text) && (
                         <div className="pb-8 sm:col-span-3 lg:col-auto">
                             {(logo?.url || title) && (
                                 <Link href="/" className="flex flex-col items-start">
                                     {logo && (
-                                        <ImageBlock {...logo} className="inline-block w-auto" {...(enableAnnotations && { 'data-sb-field-path': 'logo' })} />
+                                        <ImageBlock {...logo} className="es-footer-logo" {...(enableAnnotations && { 'data-sb-field-path': 'logo' })} />
                                     )}
                                     {title && (
                                         <div className="h4" {...(enableAnnotations && { 'data-sb-field-path': 'title' })}>

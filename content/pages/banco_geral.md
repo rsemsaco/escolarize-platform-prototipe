@@ -5,11 +5,12 @@ sections:
   - type: PricingSection
     title:
       type: TitleBlock
-      text: Banco de Dados
+      text: Banco de Dados · Geral
       color: text-dark
       styles:
         self:
           textAlign: center
+    elementId: consulta-geral
     subtitle: Amostras Gerais
     plans:
       - type: PricingPlan
@@ -114,7 +115,7 @@ sections:
 slug: /banco_geral
 seo:
   type: Seo
-  metaTitle: Pricing - Demo site
+  metaTitle: Banco de Dados Geral | Escolarize
   metaDescription: This is the pricing page built with Netlify Create.
   socialImage: /images/main-hero.jpg
   metaTags: []

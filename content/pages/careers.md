@@ -1,15 +1,16 @@
 ---
-title: Careers
+title: Equipe
 slug: careers
 sections:
   - title:
-      text: A team that works closely together
+      text: Equipe
       color: text-dark
       styles:
         self:
           textAlign: center
       type: TitleBlock
-    subtitle: Section subtitle
+    subtitle: Página com perfis e textos de demonstração
+    elementId: equipe-introducao
     text: >
       There are many variations of passages of Lorem Ipsum available, but the
       majority have suffered alteration in some form, by injected humour, or
@@ -48,7 +49,7 @@ sections:
       opacity: 100
       url: /images/abstract-background.svg
   - title:
-      text: Meet the team
+      text: Perfis de demonstração
       color: text-dark
       styles:
         self:
@@ -159,7 +160,7 @@ sections:
         textAlign: center
     type: FeaturedItemsSection
 seo:
-  metaTitle: Careers - Demo site
+  metaTitle: Equipe | Escolarize
   metaDescription: This is the careers page built with Netlify Create.
   socialImage: /images/main-hero.jpg
   type: Seo
