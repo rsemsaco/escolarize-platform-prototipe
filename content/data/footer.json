@@ -61,20 +61,20 @@
     },
     "socialLinks": [
         {
-            "altText": "Twitter link",
+            "altText": "Netlify no X",
             "url": "https://twitter.com/netlify",
             "icon": "twitter",
             "type": "Social"
         },
         {
-            "altText": "LinkedIn link",
+            "altText": "Netlify no LinkedIn",
             "url": "https://www.linkedin.com/company/netlify",
             "icon": "linkedin",
             "type": "Social"
         },
         {
-            "altText": "Email link",
-            "url": "/",
+            "altText": "Formulário de contato",
+            "url": "/#contato",
             "icon": "mail",
             "type": "Social"
         }

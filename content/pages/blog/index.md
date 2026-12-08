@@ -1,14 +1,15 @@
 ---
-title: Blog
+title: Publicações
 slug: /blog
 numOfPostsPerPage: 8
 enableSearch: true
 topSections:
   - title:
-      text: Featured Post
+      text: Publicações
       color: text-dark
       type: TitleBlock
-    subtitle: This is the subtitle
+    subtitle: Página com artigos de demonstração
+    elementId: publicacoes-introducao
     posts:
       - content/pages/blog/top-ten-lessons-we-learned.md
     showThumbnail: true
@@ -31,7 +32,7 @@ styles:
   title:
     textAlign: center
 seo:
-  metaTitle: Blog - Demo site
+  metaTitle: Publicações | Escolarize
   metaDescription: >-
     This is the blog of the demo site where we post about technology, product,
     and design.

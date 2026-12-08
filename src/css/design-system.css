@@ -494,3 +494,92 @@
         max-height: 2.6rem;
     }
 }
+
+.sb-component-header.bg-light-fg-dark {
+    background-color: var(--es-background);
+}
+
+.sb-component-footer.es-organic {
+    background-color: #304b37;
+}
+
+.sb-default-base-layout .es-footer-inner .sb-markdown a {
+    color: var(--es-surface-orange);
+}
+
+.sb-default-base-layout .es-institutional-intro {
+    background-color: var(--es-surface-green);
+    --es-shape-green: #d1e2cf;
+    padding-block: clamp(3rem, 6vw, 5.5rem);
+    padding-inline: clamp(1rem, 5vw, 3rem);
+    overflow: clip;
+}
+
+#equipe-introducao .sb-generic-content {
+    position: relative;
+}
+
+#equipe-introducao .sb-generic-content > p {
+    color: var(--es-primary);
+    font-weight: 600;
+}
+
+.es-post-feed .sb-component-post-feed-section {
+    padding-inline: clamp(1rem, 5vw, 3rem);
+}
+
+.es-post-card,
+.es-person-card {
+    border: 1px solid var(--es-border);
+    border-radius: var(--es-radius-large);
+}
+
+.es-post-card img,
+.es-person-card img {
+    border-radius: var(--es-radius);
+}
+
+.es-post-card img {
+    max-height: 23rem;
+}
+
+.es-post-meta {
+    color: var(--es-muted);
+}
+
+.es-post-search {
+    --aa-text-color-rgb: 48, 62, 66;
+    --aa-muted-color-rgb: 100, 113, 109;
+    --aa-muted-color-alpha: 1;
+    --aa-input-border-color-rgb: 120, 134, 122;
+    --aa-input-border-color-alpha: 1;
+    --aa-primary-color-rgb: 66, 107, 73;
+}
+
+.es-article-header {
+    background: var(--es-surface-green);
+    --es-shape-green: #d1e2cf;
+    border-radius: var(--es-radius-large);
+    padding: clamp(1.75rem, 5vw, 4rem);
+    overflow: clip;
+}
+
+.sb-post-layout .sb-markdown {
+    overflow-wrap: anywhere;
+}
+
+.sb-default-base-layout :is(.sb-input, .sb-textarea, .sb-select) {
+    padding: 0.65rem 0.8rem;
+    border-width: 1px;
+}
+
+.sb-default-base-layout :is(.sb-input, .sb-textarea, .sb-select):focus-visible,
+.sb-component-header .es-nav-link:focus-visible {
+    outline: 2px solid var(--es-focus);
+    outline-offset: 3px;
+}
+
+.sb-component-form-block button:disabled {
+    opacity: 0.65;
+    cursor: progress;
+}

@@ -17,12 +17,13 @@ export default function GenericSection(props) {
     const hasMedia = !!(media && (media?.url || (media?.fields ?? []).length > 0));
     const hero = elementId === 'inicio-escolarize';
     const editorial = ['sobre-o-projeto', 'vertente-historico-cultural', 'metodologia', 'contato'].includes(elementId);
+    const institutional = elementId === 'equipe-introducao';
     const hasXDirection = flexDirection === 'row' || flexDirection === 'row-reverse';
 
     return (
         <Section
             elementId={elementId}
-            className={classNames('sb-component-generic-section', { 'es-home-hero es-organic': hero, 'es-editorial-section es-organic': editorial })}
+            className={classNames('sb-component-generic-section', { 'es-home-hero es-organic': hero, 'es-editorial-section es-organic': editorial, 'es-institutional-intro es-organic': institutional })}
             colors={colors}
             backgroundImage={backgroundImage}
             styles={styles?.self}

@@ -153,6 +153,7 @@ function FeaturedPerson(props) {
             id={elementId}
             className={classNames(
                 'sb-card',
+                'es-person-card',
                 colors,
                 className,
                 'overflow-hidden',

@@ -15,11 +15,12 @@ export default function PostFeedLayout(props) {
     const PostFeedSection = getComponent('PostFeedSection');
     const pageLinks = PageLinks({ pageIndex, baseUrlPath, numOfPages });
     const searchBox = SearchBox({ enableSearch });
+    const firstSectionTitle = topSections[0]?.title?.text;
 
     return (
         <BaseLayout page={page} site={site}>
-            <main id="main" className="sb-layout sb-page-layout">
-                {title && (
+            <main id="main" tabIndex={-1} className="sb-layout sb-page-layout es-post-feed">
+                {title && !firstSectionTitle && (
                     <h1 className="sr-only" {...(enableAnnotations && { 'data-sb-field-path': 'title' })}>
                         {title}
                     </h1>
@@ -54,6 +55,7 @@ function renderSections(sections: any[], fieldName: string, enableAnnotations: b
                     <Component
                         key={index}
                         {...section}
+                        headingTag={index === 0 && section.title?.text ? 'h1' : 'h2'}
                         enableAnnotations={enableAnnotations}
                         {...(enableAnnotations && { 'data-sb-field-path': `${fieldName}.${index}` })}
                     />
@@ -68,16 +70,8 @@ function SearchBox({ enableSearch }) {
         return null;
     }
     const AutoCompletePosts = getComponent('AutoCompletePosts');
-    const searchBoxStyle = {
-        '--aa-text-color-rgb': '2,0,29',
-        '--aa-muted-color-rgb': '2,0,29',
-        '--aa-muted-color-alpha': 0.5,
-        '--aa-input-border-color-rgb': '2,0,29',
-        '--aa-input-border-color-alpha': 0.25,
-        '--aa-primary-color-rgb': '2,0,29'
-    } as React.CSSProperties;
     return (
-        <div className="w-full mb-9" style={searchBoxStyle}>
+        <div className="es-post-search w-full mb-9">
             <AutoCompletePosts />
         </div>
     );

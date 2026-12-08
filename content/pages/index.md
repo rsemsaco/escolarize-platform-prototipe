@@ -594,21 +594,21 @@ sections:
       fields:
         - name: name
           label: Nome
-          hideLabel: true
+          hideLabel: false
           placeholder: Seu nome
           isRequired: true
           width: full
           type: TextFormControl
         - name: email
           label: E-mail
-          hideLabel: true
+          hideLabel: false
           placeholder: Seu e-mail
           isRequired: true
           width: full
           type: EmailFormControl
         - name: message
           label: Mensagem
-          hideLabel: true
+          hideLabel: false
           placeholder: Sua mensagem
           width: full
           type: TextareaFormControl
@@ -643,7 +643,7 @@ sections:
       text:
         textAlign: justify
 seo:
-  metaTitle: Home - Demo site
+  metaTitle: Escolarize | Psicologia Escolar e Educacional
   metaDescription: This demo site is built with Netlify Create.
   socialImage: /images/main-hero.jpg
   type: Seo
